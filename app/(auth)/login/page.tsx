@@ -49,7 +49,7 @@ export default function LoginPage() {
         token: data.token,
         role: data.role || "FREELANCER",
         email: data.email || email,
-        expiresIn: 3600000 // 1 hora u obtenido del backend
+        expiresIn: 3600000, // 1 hora u obtenido del backend
       });
       localStorage.setItem("user_id", data.userId);
 
@@ -59,7 +59,7 @@ export default function LoginPage() {
         if (data.role === "PYME") {
           router.push("/pyme/perfil");
         } else {
-          router.push("/freelancer");
+          router.push("/freelancer/ofertas");
         }
       }, 1500);
     } catch (err: any) {
@@ -78,7 +78,9 @@ export default function LoginPage() {
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-purple text-white font-bold">
             S
           </div>
-          <span className="text-xl font-black text-brand-dark">Skill<span className="text-brand-purple">Up</span></span>
+          <span className="text-xl font-black text-brand-dark">
+            Skill<span className="text-brand-purple">Up</span>
+          </span>
         </div>
 
         <h2 className="text-3xl font-extrabold tracking-tight text-brand-dark">
@@ -107,7 +109,10 @@ export default function LoginPage() {
 
             {/* Email */}
             <div className="space-y-2">
-              <Label htmlFor="email" className="text-slate-500 font-semibold text-xs tracking-wider">
+              <Label
+                htmlFor="email"
+                className="text-slate-500 font-semibold text-xs tracking-wider"
+              >
                 Correo electrónico
               </Label>
               <div className="relative">
@@ -128,12 +133,20 @@ export default function LoginPage() {
             {/* Contraseña */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label htmlFor="password" className="text-slate-500 font-semibold text-xs tracking-wider">
+                <Label
+                  htmlFor="password"
+                  className="text-slate-500 font-semibold text-xs tracking-wider"
+                >
                   Contraseña
                 </Label>
                 <Link
                   href="#"
-                  onClick={(e) => { e.preventDefault(); setError("La recuperación de contraseña se implementará en una versión futura."); }}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setError(
+                      "La recuperación de contraseña se implementará en una versión futura.",
+                    );
+                  }}
                   className="text-xs font-bold text-brand-purple hover:underline"
                 >
                   ¿Olvidaste tu contraseña?
@@ -170,7 +183,9 @@ export default function LoginPage() {
               <div className="w-full border-t border-slate-100" />
             </div>
             <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-white px-4 text-slate-400 font-bold">O ingresa con</span>
+              <span className="bg-white px-4 text-slate-400 font-bold">
+                O ingresa con
+              </span>
             </div>
           </div>
 
@@ -179,7 +194,11 @@ export default function LoginPage() {
             <Button
               variant="outline"
               type="button"
-              onClick={() => setError("Ingreso con Google no integrado. Enlace listo para el backend.")}
+              onClick={() =>
+                setError(
+                  "Ingreso con Google no integrado. Enlace listo para el backend.",
+                )
+              }
               className="rounded-2xl border-slate-200 h-12 hover:bg-slate-50/50 text-slate-600 font-semibold gap-2"
               disabled={loading || success}
             >
@@ -189,7 +208,11 @@ export default function LoginPage() {
             <Button
               variant="outline"
               type="button"
-              onClick={() => setError("Ingreso con LinkedIn no integrado. Enlace listo para el backend.")}
+              onClick={() =>
+                setError(
+                  "Ingreso con LinkedIn no integrado. Enlace listo para el backend.",
+                )
+              }
               className="rounded-2xl border-slate-200 h-12 hover:bg-slate-50/50 text-slate-600 font-semibold gap-2"
               disabled={loading || success}
             >
@@ -203,7 +226,10 @@ export default function LoginPage() {
       {/* Enlace a Registro */}
       <p className="text-center text-sm font-medium text-slate-500">
         ¿No tienes una cuenta?{" "}
-        <Link href="/register" className="text-brand-teal hover:underline font-bold">
+        <Link
+          href="/register"
+          className="text-brand-teal hover:underline font-bold"
+        >
           Regístrate gratis
         </Link>
       </p>
